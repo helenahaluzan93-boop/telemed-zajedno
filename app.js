@@ -71,14 +71,14 @@ function renderChart() {
 }
 
 function toast(message) { const node = $('#toast'); node.textContent = message; node.classList.add('visible'); setTimeout(() => node.classList.remove('visible'), 3000); }
-$('#measurement-form').addEventListener('submit', event => { event.preventDefault(); const values = Object.fromEntries(new FormData(event.target)); const error = $('#form-error');
+$('#measurement-form').addEventListener('submit', event => { event.preventDefault(); const values = Object.fromEntries(new FormData(event.target)); values.date = toIsoDate(values.date); const error = $('#form-error');
   if (Number(values.systolic) <= Number(values.diastolic)) { error.textContent = 'Gornji tlak mora biti veći od donjeg.'; return; }
   const measurement = { ...values, systolic: Number(values.systolic), diastolic: Number(values.diastolic), pulse: Number(values.pulse) };
   measurements.push(measurement); save(); renderAll(); event.target.reset(); setDefaults();
   const status = classifyMeasurement(measurement);
   toast(status === 'normal' ? 'Mjerenje je uspješno spremljeno.' : `Upozorenje: izmjeren je ${status === 'high' ? 'povišen' : 'prenizak'} tlak.`);
 });
-function setDefaults() { $('#date').value = localDate(); $('#time').value = new Date().toTimeString().slice(0, 5); }
+function setDefaults() { $('#date').value = formatDateInput(); $('#time').value = new Date().toTimeString().slice(0, 5); }
 function renderAll() { renderSummary(); renderHistory(); renderChart(); }
 const shell = document.querySelector('.app-shell');
 const menuButton = $('#menu-button');
@@ -136,3 +136,13 @@ $('#history-body').addEventListener('click', event => {
   renderAll();
   toast('Mjerenje je obrisano.');
 });
+function formatDateInput(date = new Date()) {
+  const day = String(date.getDate()).padStart(2, '0');
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  return `${day}.${month}.${date.getFullYear()}.`;
+}
+function toIsoDate(text) {
+  const match = String(text).trim().match(/^(\d{1,2})\.\s?(\d{1,2})\.\s?(\d{4})\.?$/);
+  if (!match) return text;
+  return `${match[3]}-${match[2].padStart(2, '0')}-${match[1].padStart(2, '0')}`;
+}
