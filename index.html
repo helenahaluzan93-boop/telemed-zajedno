@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="hr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f7fb" />
+    <title>Telemed Zajedno – Krvni Tlak</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#top" aria-label="Telemed Zajedno – Krvni Tlak početna">
+          <svg class="brand-mark stethoscope-svg" id="stethoscope-logo" viewBox="434 78 132 192" aria-hidden="true">
+            <defs><filter id="logo-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+            <g id="stethoscope-state" filter="url(#logo-glow)" fill="none" stroke="#4DA3FF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+              <path id="tele-arm-left" d="M450 92 C450 132 500 130 500 172" />
+              <path id="tele-arm-right" d="M550 92 C550 132 500 130 500 172" />
+              <path id="tele-tube" d="M500 172 L500 230" />
+              <circle id="tele-ring" cx="500" cy="246" r="14" />
+              <circle id="tele-ear-left" cx="450" cy="86" r="5" />
+              <circle id="tele-ear-right" cx="550" cy="86" r="5" />
+            </g>
+            <g id="people-state" opacity="0" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" filter="url(#logo-glow)">
+              <g stroke="#4DA3FF">
+                <circle id="person-left-head" cx="474" cy="106" r="14" />
+                <circle id="person-right-head" cx="526" cy="106" r="14" />
+                <path id="person-left-body" d="M474 134 C450 148 446 194 460 222 C466 234 480 238 490 234" />
+                <path id="person-right-body" d="M526 134 C550 148 554 194 540 222 C534 234 520 238 510 234" />
+              </g>
+              <path id="heart" stroke="#3DDC84" d="M500 216 C476 198 478 170 492 170 C497 170 500 174 500 178 C500 174 503 170 508 170 C522 170 524 198 500 216 Z" />
+            </g>
+          </svg>
+          <span class="brand-copy"><strong>Telemed Zajedno</strong><small>KRVNI TLAK</small></span>
+        </a>
+        <nav class="main-nav" aria-label="Glavna navigacija">
+          <button class="menu-button" id="menu-button" aria-expanded="false"><span class="menu-lines">☰</span> Izbornik <span class="menu-chevron">⌄</span></button>
+          <div class="menu-dropdown" id="menu-dropdown">
+            <a href="#unos" data-view="unos" class="active"><span>＋</span><div><strong>Unesi mjerenje</strong><small>Dodaj novi zapis</small></div></a>
+            <a href="#pregled" data-view="pregled"><span>◉</span><div><strong>Pregled</strong><small>Sažetak i kretanje tlaka</small></div></a>
+            <a href="#povijest" data-view="povijest"><span>≡</span><div><strong>Moja mjerenja</strong><small>Pregled svih zapisa</small></div></a>
+            <a href="#savjeti" data-view="savjeti"><span>♥</span><div><strong>Savjeti</strong><small>Korisne navike za mjerenje</small></div></a>
+          </div>
+        </nav>
+        <div class="profile"><span class="avatar">JM</span><span class="profile-name">Josip Marić</span><button class="icon-button" aria-label="Otvori izbornik">⌄</button></div>
+      </header>
+
+      <main id="top" class="content">
+        <section class="welcome-row entry-header" id="unos-header">
+          <div><p class="eyebrow">TELEMED • MOJE ZDRAVLJE</p><h1>Zabilježi novo mjerenje</h1><p class="muted">Unesi vrijednosti s tlakomjera i prati svoje zdravlje.</p></div>
+          <div class="welcome-art" aria-hidden="true"><span>♥</span></div>
+        </section>
+        <section class="welcome-row overview-header" id="pregled">
+          <div><p class="eyebrow">ČETVRTAK, 17. PROSINCA 2026.</p><h1>Dobro jutro, Josipe <span aria-hidden="true">👋</span></h1><p class="muted">Pratite svoje zdravlje, korak po korak.</p></div>
+          <button class="primary-button" id="scroll-to-form"><span>＋</span> Unesi mjerenje</button>
+        </section>
+
+        <section class="alert-card" id="alert-card" role="alert" aria-live="assertive" hidden>
+          <span class="alert-icon">!</span><div><strong id="alert-title">Vaše zadnje mjerenje odstupa</strong><p id="alert-copy">Ponovite mjerenje nakon odmora. Ako se vrijednost ponavlja, javite se zdravstvenom djelatniku. Kod ozbiljnih simptoma odmah nazovite 112.</p></div><button class="close-alert" id="close-alert" aria-label="Zatvori upozorenje">×</button>
+        </section>
+
+        <section class="summary-grid overview-only" aria-label="Sažetak zdravlja">
+          <article class="summary-card featured"><div class="card-label"><span class="dot blue"></span> ZADNJE MJERENJE <span class="card-date" id="last-date">Danas, 08:42</span></div><div class="bp-value"><strong id="last-bp">128/82</strong><span>mmHg</span></div><div class="status-pill normal" id="last-status">● U granicama</div></article>
+          <article class="summary-card"><div class="card-label"><span class="dot purple"></span> PROSJEČNI TLAK <span class="info">i</span></div><div class="metric-value" id="average-bp">132/84 <span>mmHg</span></div><p class="trend positive" id="average-trend">↘ 4% <span>u odnosu na prošli tjedan</span></p></article>
+          <article class="summary-card"><div class="card-label"><span class="dot green"></span> PULS <span class="card-date">zadnje mjerenje</span></div><div class="metric-value" id="last-pulse">72 <span>otkucaja/min</span></div><p class="trend neutral">● U granicama normale</p></article>
+        </section>
+
+        <section class="dashboard-grid entry-grid">
+          <article class="panel chart-panel overview-only"><div class="panel-heading"><div><h2>Kretanje tlaka</h2><p>Vaše vrijednosti kroz vrijeme</p></div><select id="range-filter" aria-label="Razdoblje prikaza"><option value="7">Zadnjih 7 dana⌄</option><option value="30">Zadnjih 30 dana⌄</option><option value="all">Sva mjerenja⌄</option></select></div><div class="legend"><span><i class="legend-dot systolic"></i> Gornji tlak</span><span><i class="legend-dot diastolic"></i> Donji tlak</span></div><div class="chart-wrap"><div class="y-axis"><span>160</span><span>140</span><span>120</span><span>100</span><span>80</span><span>60</span></div><div class="chart-area" id="chart-area"><div class="grid-lines"><i></i><i></i><i></i><i></i><i></i><i></i></div><svg id="chart" viewBox="0 0 640 230" preserveAspectRatio="none" role="img" aria-label="Graf kretanja krvnog tlaka"></svg><div class="x-axis" id="x-axis"></div></div></div><div class="chart-note"><span class="note-icon">⌁</span><span><strong>Vaš tlak je stabilan</strong><br />Nastavite redovito pratiti svoje vrijednosti.</span></div></article>
+
+          <article class="panel form-panel entry-only" id="unos"><div class="panel-heading"><div><h2>Unesi novo mjerenje</h2><p>Upišite vrijednosti s vašeg tlakomjera</p></div><span class="form-icon">⌁</span></div><form id="measurement-form"><div class="field-row"><label>Gornji tlak <span>(sistolički)</span><div class="input-with-unit"><input id="systolic" name="systolic" type="number" min="1" max="300" placeholder="120" required /><b>mmHg</b></div></label><label>Donji tlak <span>(dijastolički)</span><div class="input-with-unit"><input id="diastolic" name="diastolic" type="number" min="1" max="200" placeholder="80" required /><b>mmHg</b></div></label></div><label class="full-label">Puls <span>(otkucaji u minuti)</span><div class="input-with-unit"><input id="pulse" name="pulse" type="number" min="1" max="250" placeholder="72" required /><b>otkucaja/min</b></div></label><div class="field-row"><label>Datum<input id="date" name="date" type="date" required /></label><label>Vrijeme<input id="time" name="time" type="time" required /></label></div><p class="form-error" id="form-error" role="alert"></p><button class="primary-button full-button" type="submit">Spremi mjerenje <span>→</span></button></form></article>
+        </section>
+
+        <section class="panel history-panel" id="povijest"><div class="panel-heading"><div><h2>Moja mjerenja</h2><p>Pregled svih zabilježenih vrijednosti</p></div></div><div class="table-wrap"><table><thead><tr><th>DATUM I VRIJEME</th><th>GORNJI TLAK</th><th>DONJI TLAK</th><th>PULS</th><th>STATUS I SAVJET</th><th>AKCIJA</th></tr></thead><tbody id="history-body"></tbody></table></div></section>
+        <section class="tips-section" id="savjeti"><div class="tips-copy"><p class="eyebrow">MALI KORAK ZA ZDRAVLJE</p><h2>Mjerenje u pravo vrijeme daje<br />najbolju sliku vašeg tlaka.</h2><p class="muted">Mjerite tlak u miru, u približno isto vrijeme i zabilježite svako mjerenje.</p></div><div class="tip-card"><span>♥</span><div><strong>Prije mjerenja</strong><p>Sjedite mirno barem 5 minuta i ne razgovarajte tijekom mjerenja.</p></div></div><div class="tip-card"><span>◷</span><div><strong>Budite redoviti</strong><p>Preporučujemo mjerenje ujutro i navečer, svaki dan.</p></div></div></section>
+      </main>
+      <footer><span>Telemed Zajedno – Krvni Tlak</span><span>Vaši podatci ostaju na ovom uređaju.</span></footer>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
